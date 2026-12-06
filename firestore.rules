@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each signed-in user can read and write only their own data (items, settings, devices).
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Reminder queue read by the Cloud Function. Document ids are "<uid>_<itemId>".
+    match /reminders/{id} {
+      allow create, update: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && id.matches(request.auth.uid + '_.*');
+      allow read, delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

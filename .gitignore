@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+functions/node_modules/
+
+# Secrets (keep .env.example, never commit real keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+
+# Hosting and tool folders
+.vercel/
+.firebase/
+.firebaserc
+firebase-debug.log*
+firebase-debug.*.log
+npm-debug.log*
+.cache/
+
+# Generated build output (npm run build:www)
+www/
+
+# Native wrapper builds (Capacitor)
+android/
+ios/
+
+# Backups exported from the app
+varonika-backup-*.json
+varonika-backup.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

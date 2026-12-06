@@ -1,0 +1,9 @@
+{
+  "name": "varonika",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "build:www": "mkdir -p www && cp index.html *.js *.webmanifest *.png www/"
+  }
+}
